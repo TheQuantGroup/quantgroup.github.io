@@ -342,11 +342,15 @@
     return transitionTo(orderedIndex(node), { updateHistory: true });
   }
 
-  function writeUrl(node) {
-    const id = node?.dataset.node;
-    const url = !id || id === 'hero' ? '/' : `/?concept=${encodeURIComponent(id)}`;
-    window.history.replaceState({ concept: id || 'hero' }, '', url);
-  }
+	function writeUrl(node) {
+	  const id = node?.dataset.node;
+	  const basePath = window.location.pathname;
+	  const url = !id || id === 'hero'
+	    ? basePath
+	    : `${basePath}?concept=${encodeURIComponent(id)}`;
+	
+	  window.history.replaceState({ concept: id || 'hero' }, '', url);
+	}
 
   function markGestureActivity() {
     const isNewGesture = !gestureActive;
