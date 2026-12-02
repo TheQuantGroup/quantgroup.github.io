@@ -1,0 +1,45 @@
+# Jekyll build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Bundler / Ruby
+.bundle/
+vendor/
+vendor/bundle/
+
+# Temporary files
+temp
+temp/
+tmp/
+*.tmp
+*.temp
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Node dependencies, if introduced later
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local archives
+*.zip
+*.tar
+*.tar.gz

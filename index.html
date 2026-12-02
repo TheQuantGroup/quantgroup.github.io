@@ -1,0 +1,105 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Quant Group develops algorithms, autonomous AI systems, scientific data infrastructure, evidence models and quantitative biology methods.">
+  <title>Quant Group</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/circuit.css">
+  <script src="/assets/js/circuit.js" defer></script>
+</head>
+
+<body class="page-circuit">
+  <main class="circuit-stage" data-circuit-stage aria-label="Quant Group portfolio">
+    <div class="circuit-board" data-circuit-board>
+      <div class="circuit-art" aria-hidden="true">
+        {% include circuit-board.svg %}
+      </div>
+
+      <div class="circuit-orb" data-circuit-orb aria-hidden="true"></div>
+
+      <div class="circuit-nodes" data-circuit-nodes>
+        <section class="circuit-node circuit-node--core" data-node="hero" data-order="0" data-x="50" data-y="47">
+          <button class="circuit-node__trigger" type="button" aria-expanded="true" aria-controls="panel-hero" aria-label="Open Quant Group overview"><span>Quant Group</span></button>
+        </section>
+
+        <section class="circuit-node" data-node="algorithms" data-order="1" data-x="28" data-y="26">
+          <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-algorithms" aria-label="Open Algorithms"><span>Algorithms</span></button>
+        </section>
+
+        <section class="circuit-node" data-node="agentic-intelligence" data-order="2" data-x="55" data-y="24">
+          <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-agentic-intelligence" aria-label="Open Agentic intelligence"><span>Agentic intelligence</span></button>
+        </section>
+
+        <section class="circuit-node" data-node="scientific-data" data-order="3" data-x="79" data-y="43">
+          <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-scientific-data" aria-label="Open Scientific data"><span>Scientific data</span></button>
+        </section>
+
+        <section class="circuit-node" data-node="verifiable-intelligence" data-order="4" data-x="70" data-y="70">
+          <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-verifiable-intelligence" aria-label="Open Verifiable intelligence"><span>Verifiable intelligence</span></button>
+        </section>
+
+        <section class="circuit-node" data-node="computational-biology" data-order="5" data-x="41" data-y="73">
+          <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-computational-biology" aria-label="Open Computational biology"><span>Computational biology</span></button>
+        </section>
+
+        <section class="circuit-node" data-node="systems-at-scale" data-order="6" data-x="20" data-y="49">
+          <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-systems-at-scale" aria-label="Open Systems at scale"><span>Systems at scale</span></button>
+        </section>
+      </div>
+    </div>
+
+    <div class="circuit-focus" data-circuit-focus aria-live="polite">
+      <section class="concept-card is-active" data-panel="hero" id="panel-hero" aria-hidden="false">
+        <h1>Quant Group.</h1>
+        <h2>Algorithms, autonomous AI systems and quantitative science.</h2>
+        <p>A collaboration of scientists and engineers from leading Swiss and international institutions. We develop foundational algorithms, agentic AI systems, scientific data infrastructure and evidence models, delivered as peer-reviewed research, reproducible software, technical standards and production systems.</p>
+      </section>
+
+      <section class="concept-card" data-panel="algorithms" id="panel-algorithms" aria-hidden="true">
+        <h1>Algorithms.</h1>
+        <h2>Building the machinery beneath intelligent systems.</h2>
+        <p>We develop algorithms for language models, machine learning and quantitative computing, including causal attention, Transformer architectures, gradient optimisation, Bayesian inference and numerical search. Our work includes language and biology models, GPT-style systems with directly implemented attention and gradients, and numerical optimisation for faster matrix-multiplication procedures.</p>
+      </section>
+
+      <section class="concept-card" data-panel="agentic-intelligence" id="panel-agentic-intelligence" aria-hidden="true">
+        <h1>Agentic intelligence.</h1>
+        <h2>Systems that learn from their own work.</h2>
+        <p>We build agentic AI systems that combine models, tools, retrieval, persistent memory and controlled actions. Current work includes dreaming, where previous agent runs are analysed to update persistent memory, and recursive improvement systems in which agents identify weaknesses, test better procedures and preserve successful changes.</p>
+      </section>
+
+      <section class="concept-card" data-panel="scientific-data" id="panel-scientific-data" aria-hidden="true">
+        <h1>Scientific data.</h1>
+        <h2>Data infrastructure for machines and scientists.</h2>
+        <p>We design reliable scientific databases for model training, retrieval and quantitative analysis, with explicit provenance, versioning, schema and validation. Applications include harmonising tens of thousands of disease-gene relationships and transforming millions of molecular features into structured representations for analytical pipelines and AI systems.</p>
+      </section>
+
+      <section class="concept-card" data-panel="verifiable-intelligence" id="panel-verifiable-intelligence" aria-hidden="true">
+        <h1>Verifiable intelligence.</h1>
+        <h2>Evidence remains separate from the conclusion.</h2>
+        <p>We develop machine-readable evidence systems that preserve source records, verification state, rule versions and provenance. Bayesian methods measure evidence completeness and uncertainty independently of the model or analytical pipeline that produced the result.</p>
+      </section>
+
+      <section class="concept-card" data-panel="computational-biology" id="panel-computational-biology" aria-hidden="true">
+        <h1>Computational biology.</h1>
+        <h2>Quantitative models for biological systems.</h2>
+        <p>We develop methods for statistical genetics, rare-variant analysis, genome-wide association, multi-omics and AI-assisted biological interpretation. Our work uses whole-genome and exome sequencing, transcriptomics, proteomics, metabolomics and clinical phenotypes in large research and precision-medicine programmes.</p>
+      </section>
+
+      <section class="concept-card" data-panel="systems-at-scale" id="panel-systems-at-scale" aria-hidden="true">
+        <h1>Systems at scale.</h1>
+        <h2>From experimental method to production system.</h2>
+        <p>We build computational systems for secure HPC and GPU environments, large datasets, local and hosted language models, APIs and distributed analytical workflows. Our work includes TB-to-PB-scale biomedical data, high-throughput omics analysis and secure AI deployments.</p>
+      </section>
+    </div>
+  </main>
+
+  {% include site-footer.html %}
+</body>
+</html>
+

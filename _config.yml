@@ -1,0 +1,23 @@
+
+url: "https://quantgroup.github.io"
+baseurl: ""
+
+permalink: pretty
+title: "Quantgroup"
+description: "Quantgroup is a portfolio of research software, evidence standards and computational methods."
+
+plugins:
+  - jekyll-environment-variables
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - README.md
+  - "*.zip"
+
