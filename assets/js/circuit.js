@@ -1,3 +1,4 @@
+import { createDnaTransition } from './dna-transition.js';
 
 'use strict';
 
@@ -6,7 +7,9 @@
   const board = stage?.querySelector('[data-circuit-board]');
   const orb = stage?.querySelector('[data-circuit-orb]');
   const svg = stage?.querySelector('.circuit-path');
-  const nodes = stage ? [...stage.querySelectorAll('[data-node]')] : [];
+  const nodes = stage ? [...stage.querySelectorAll('.circuit-node[data-node]')] : [];
+  const dnaRoot = document.querySelector('[data-dna-stage]');
+  const concepts = stage ? [...nodes, ...(dnaRoot ? [dnaRoot] : [])] : [];
   const panels = stage ? [...stage.querySelectorAll('[data-panel]')] : [];
   const footerStatus = document.querySelector('[data-circuit-footer-status]');
   const footerCount = footerStatus?.querySelector('[data-circuit-footer-count]');
@@ -16,8 +19,10 @@
   const compactQuery = window.matchMedia('(max-width: 700px)');
   const tabletQuery = window.matchMedia('(max-width: 900px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const nodeMap = new Map(nodes.map(node => [node.dataset.node, node]));
-  const orderedNodes = [...nodes].sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+  const dna = createDnaTransition(dnaRoot, { reducedMotion });
+  let dnaVisible = false;
+  const nodeMap = new Map(concepts.map(node => [node.dataset.node, node]));
+  const orderedNodes = [...concepts].sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
 
   let currentIndex = 0;
   let transition = null;
@@ -91,8 +96,29 @@
     return 1.62;
   }
 
+  function isDnaStage(index) {
+    return orderedNodes[index]?.dataset.node === 'dna';
+  }
+
   function targetFocus(index) {
-    return index === 0 ? 0 : 1;
+    return index === 0 || isDnaStage(index) ? 0 : 1;
+  }
+
+  function updateDnaState(index) {
+    const showDna = isDnaStage(index);
+
+    stage.classList.toggle('is-dna-stage', showDna);
+    document.body.classList.toggle('is-dna-stage', showDna);
+
+    if (dnaRoot) {
+      dnaRoot.setAttribute('aria-hidden', String(!showDna));
+    }
+
+    if (showDna === dnaVisible) return;
+    dnaVisible = showDna;
+
+    if (showDna) dna?.enter();
+    else dna?.exit();
   }
 
   function updateNavigation(node) {
@@ -135,7 +161,7 @@
     const cardIndex = clamp(index, 0, orderedNodes.length - 1);
     const activeNode = orderedNodes[cardIndex];
     const activeId = activeNode.dataset.node;
-    const cardOpacity = clamp(opacity, 0, 1);
+    const cardOpacity = isDnaStage(cardIndex) ? 0 : clamp(opacity, 0, 1);
 
     visual.cardIndex = cardIndex;
     visual.cardOpacity = cardOpacity;
@@ -154,16 +180,16 @@
   }
 
   function prepareCardReveal(index) {
-    const panel = panelForIndex(index);
-    if (!panel) return;
-
     if (revealTimer) {
       window.clearTimeout(revealTimer);
       revealTimer = 0;
+      panelForIndex(revealIndex)?.classList.remove('is-revealing');
+      panelForIndex(revealIndex)?.classList.add('is-revealed');
     }
 
     revealIndex = -1;
-    panel.classList.remove('is-revealing', 'is-revealed');
+    const panel = panelForIndex(index);
+    panel?.classList.remove('is-revealing', 'is-revealed');
   }
 
   function markCardRevealed(index) {
@@ -225,15 +251,15 @@
     setCardState(visual.cardIndex, visual.cardOpacity);
 
     const activeNode = orderedNodes[visual.cardIndex];
-    nodes.forEach((item, index) => {
-      const active = index === visual.cardIndex;
-      const selected = index === currentIndex;
+    nodes.forEach(item => {
+      const active = item === activeNode;
+      const selected = item === orderedNodes[currentIndex];
       item.classList.toggle('is-active', active);
       item.classList.toggle('is-selected', selected);
       item.querySelector('.circuit-node__trigger')?.setAttribute('aria-expanded', String(active));
     });
 
-    stage.classList.toggle('has-focus', activeNode.dataset.node !== 'hero');
+    stage.classList.toggle('has-focus', targetFocus(visual.cardIndex) === 1);
     updateNavigation(activeNode);
     updateFooterStatus();
   }
@@ -247,7 +273,7 @@
     visual.focus = targetFocus(currentIndex);
     visual.progress = currentIndex / (orderedNodes.length - 1);
     visual.cardIndex = index;
-    visual.cardOpacity = 1;
+    visual.cardOpacity = isDnaStage(index) ? 0 : 1;
     applyVisualState();
 
     if (reveal) markCardRevealed(index);
@@ -260,18 +286,21 @@
     const t = clamp(elapsed / transition.duration, 0, 1);
     const destination = orderedNodes[transition.to];
     const travel = easeInOut(t);
+    const destinationFocus = targetFocus(transition.to);
+    const destinationProgress = transition.to / (orderedNodes.length - 1);
 
     visual.x = lerp(transition.fromX, Number(destination.dataset.x || 50), travel);
     visual.y = lerp(transition.fromY, Number(destination.dataset.y || 50), travel);
-    visual.focus = lerp(transition.fromFocus, targetFocus(transition.to), easeOut(t));
-    visual.progress = lerp(transition.fromProgress, transition.to / (orderedNodes.length - 1), travel);
+    visual.focus = lerp(transition.fromFocus, destinationFocus, easeOut(t));
+    visual.progress = lerp(transition.fromProgress, destinationProgress, travel);
 
-    const closeEnd = .26;
+    const closeEnd = isDnaStage(transition.to) ? .34 : .26;
     const openStart = .64;
 
     if (t < openStart) {
       visual.cardIndex = transition.fromCardIndex;
-      visual.cardOpacity = transition.fromCardOpacity * (1 - easeOut(clamp(t / closeEnd, 0, 1)));
+      visual.cardOpacity = transition.fromCardOpacity
+        * (1 - easeOut(clamp(t / closeEnd, 0, 1)));
     } else {
       visual.cardIndex = transition.to;
       visual.cardOpacity = easeOut(clamp((t - openStart) / (1 - openStart), 0, 1));
@@ -282,11 +311,7 @@
     if (t >= 1) {
       transition = null;
       animationFrame = 0;
-      visual.cardIndex = currentIndex;
-      visual.cardOpacity = 1;
-      visual.focus = targetFocus(currentIndex);
-      visual.progress = currentIndex / (orderedNodes.length - 1);
-      writeUrl(orderedNodes[currentIndex]);
+
       renderIdle({ reveal: false });
       startCardReveal(currentIndex);
       return false;
@@ -300,18 +325,10 @@
     animationFrame = window.requestAnimationFrame(renderTransition);
   }
 
-  function transitionTo(targetIndex, { updateHistory = true } = {}) {
-    const target = clamp(targetIndex, 0, orderedNodes.length - 1);
-    if (target === currentIndex && !transition) return false;
-
-    // Capture the exact current visual state before retargeting. This makes a
-    // fresh input responsive even while the previous movement is unfinished.
-    if (transition) sampleTransition(performance.now());
-
-    if (target === currentIndex) return false;
-
+  function startNodeTransition(target, { updateHistory = true } = {}) {
     prepareCardReveal(target);
     currentIndex = target;
+    updateDnaState(target);
 
     transition = {
       to: target,
@@ -322,19 +339,30 @@
       fromCardIndex: visual.cardIndex,
       fromCardOpacity: visual.cardOpacity,
       start: performance.now(),
-      duration: reducedMotion ? 100 : (compactQuery.matches ? 680 : 760),
-      updateHistory
+      duration: reducedMotion ? 100 : (compactQuery.matches ? 680 : 760)
     };
 
+    if (currentIndex === 0) dna?.preload();
     if (updateHistory) writeUrl(orderedNodes[currentIndex]);
+
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
     animationFrame = window.requestAnimationFrame(renderTransition);
     updateFooterStatus();
     return true;
   }
 
+  function transitionTo(targetIndex, { updateHistory = true } = {}) {
+    const target = clamp(targetIndex, 0, orderedNodes.length - 1);
+    if (target === currentIndex) return false;
+
+    // Capture the current visual state before retargeting.
+    if (transition) sampleTransition(performance.now());
+    return startNodeTransition(target, { updateHistory });
+  }
+
   function moveAdjacent(direction) {
-    const target = clamp(currentIndex + direction, 0, orderedNodes.length - 1);
+    const next = currentIndex + direction;
+    const target = next >= orderedNodes.length ? 0 : Math.max(0, next);
     return transitionTo(target, { updateHistory: true });
   }
 
@@ -468,19 +496,33 @@
       window.cancelAnimationFrame(animationFrame);
       animationFrame = 0;
     }
+
     transition = null;
+    if (revealTimer) {
+      window.clearTimeout(revealTimer);
+      revealTimer = 0;
+      revealIndex = -1;
+    }
 
     const requested = new URLSearchParams(window.location.search).get('concept');
     const target = requested ? nodeFromId(requested) : nodeFromId('hero');
     currentIndex = orderedIndex(target || nodeFromId('hero') || orderedNodes[0]);
+
+    if (currentIndex === 0) dna?.preload();
+    updateDnaState(currentIndex);
     renderIdle();
-    markCardRevealed(currentIndex);
   }
 
   window.addEventListener('popstate', restoreFromUrl);
   window.addEventListener('resize', () => {
+    dna?.resize();
+
     if (transition) sampleTransition(performance.now());
     else renderIdle();
+  });
+
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) dna?.destroy();
   });
 
   if (svg && !reducedMotion) {
@@ -528,5 +570,3 @@
 
   restoreFromUrl();
 })();
-
-

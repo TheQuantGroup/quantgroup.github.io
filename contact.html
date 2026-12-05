@@ -10,7 +10,10 @@ permalink: /contact/
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Contact information for Quant Group.">
   <title>Contact | Quant Group</title>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <!-- Keep build-versioned local asset URLs. Safari 16.6 reused stale CSS,
+       causing the DNA stage to lose its positioning and grow off-screen.
+       Do not remove the version query when updating asset references. -->
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 
 <body>
@@ -32,4 +35,3 @@ permalink: /contact/
   {% include site-footer.html %}
 </body>
 </html>
-

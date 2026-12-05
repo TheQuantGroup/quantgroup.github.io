@@ -1,4 +1,3 @@
-
 # quantgroup.github.io
 
 Quant Group portfolio site for GitHub Pages.
@@ -20,21 +19,24 @@ Wheel and trackpad gestures advance one node at a time with a protected minimum 
 Narrative order:
 
 1. Quant Group
-2. Algorithms
-3. Agentic intelligence
-4. Scientific data
-5. Verifiable intelligence
-6. Computational biology
-7. Systems at scale
+2. DNA animation
+3. Algorithms
+4. Agentic intelligence
+5. Scientific data
+6. Verifiable intelligence
+7. Computational biology
+8. Systems at scale
+
+Advancing from the eighth stage returns to the opening overview. Moving backwards from the first stage stays on the overview.
 
 ## Structure
 
-- `index.html`: seven-node portfolio content and circuit node positions
+- `index.html`: eight-stage portfolio content and circuit node positions
 - `_includes/circuit-board.svg`: circuit geometry
 - `_includes/site-footer.html`: node count, readiness indicator and footer navigation
 - `assets/css/style.css`: shared typography and site shell
 - `assets/css/circuit.css`: circuit camera, node atmosphere, cards and footer status
 - `assets/js/circuit.js`: node navigation, camera interpolation, reveal timing and trackpad guard
+- `assets/js/dna-transition.js`: DNA particle assembly, rendering and measurement overlay
 - `contact.html`: contact page
 - `legal.html`: legal and privacy page
-

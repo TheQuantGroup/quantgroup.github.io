@@ -9,9 +9,20 @@ layout: null
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Quant Group develops algorithms, autonomous AI systems, scientific data infrastructure, evidence models and quantitative biology methods.">
   <title>Quant Group</title>
-	<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-	<link rel="stylesheet" href="{{ '/assets/css/circuit.css' | relative_url }}">
-	<script src="{{ '/assets/js/circuit.js' | relative_url }}" defer></script>
+  <!-- Keep build-versioned local asset URLs. Safari 16.6 reused stale CSS,
+       causing the DNA stage to lose its positioning and grow off-screen.
+       Do not remove the version query when updating asset references. -->
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/circuit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <!-- Version the entry module too; relative module imports have independent cache keys. -->
+  <script type="module" src="{{ '/assets/js/circuit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 
 <body class="page-circuit">
@@ -28,27 +39,27 @@ layout: null
           <button class="circuit-node__trigger" type="button" aria-expanded="true" aria-controls="panel-hero" aria-label="Open Quant Group overview"><span>Quant Group</span></button>
         </section>
 
-        <section class="circuit-node" data-node="algorithms" data-order="1" data-x="28" data-y="26">
+        <section class="circuit-node" data-node="algorithms" data-order="2" data-x="28" data-y="26">
           <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-algorithms" aria-label="Open Algorithms"><span>Algorithms</span></button>
         </section>
 
-        <section class="circuit-node" data-node="agentic-intelligence" data-order="2" data-x="55" data-y="24">
+        <section class="circuit-node" data-node="agentic-intelligence" data-order="3" data-x="55" data-y="24">
           <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-agentic-intelligence" aria-label="Open Agentic intelligence"><span>Agentic intelligence</span></button>
         </section>
 
-        <section class="circuit-node" data-node="scientific-data" data-order="3" data-x="79" data-y="43">
+        <section class="circuit-node" data-node="scientific-data" data-order="4" data-x="79" data-y="43">
           <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-scientific-data" aria-label="Open Scientific data"><span>Scientific data</span></button>
         </section>
 
-        <section class="circuit-node" data-node="verifiable-intelligence" data-order="4" data-x="70" data-y="70">
+        <section class="circuit-node" data-node="verifiable-intelligence" data-order="5" data-x="70" data-y="70">
           <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-verifiable-intelligence" aria-label="Open Verifiable intelligence"><span>Verifiable intelligence</span></button>
         </section>
 
-        <section class="circuit-node" data-node="computational-biology" data-order="5" data-x="41" data-y="73">
+        <section class="circuit-node" data-node="computational-biology" data-order="6" data-x="41" data-y="73">
           <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-computational-biology" aria-label="Open Computational biology"><span>Computational biology</span></button>
         </section>
 
-        <section class="circuit-node" data-node="systems-at-scale" data-order="6" data-x="20" data-y="49">
+        <section class="circuit-node" data-node="systems-at-scale" data-order="7" data-x="20" data-y="49">
           <button class="circuit-node__trigger" type="button" aria-expanded="false" aria-controls="panel-systems-at-scale" aria-label="Open Systems at scale"><span>Systems at scale</span></button>
         </section>
       </div>
@@ -99,7 +110,14 @@ layout: null
     </div>
   </main>
 
+  <div class="dna-stage" data-dna-stage data-node="dna" data-order="1" data-x="50" data-y="47" aria-hidden="true">
+    <div class="dna-stage__viewport" data-dna-viewport aria-hidden="true">
+      <canvas class="dna-stage__canvas" data-dna-webgl aria-hidden="true"></canvas>
+      <canvas class="dna-stage__canvas" data-dna-canvas aria-hidden="true"></canvas>
+    </div>
+    <h2 class="dna-stage__caption">At the frontier of biological and machine intelligence.</h2>
+  </div>
+
   {% include site-footer.html %}
 </body>
 </html>
-

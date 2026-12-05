@@ -1,4 +1,3 @@
-
 /* Quantgroup circuit portfolio.
    The document stays one viewport high. Wheel/trackpad gestures drive one
    internal spatial transition at a time; the browser page itself does not scroll. */
@@ -27,6 +26,7 @@
 
 .circuit-stage {
   position: fixed;
+  z-index: 0;
   inset: var(--header-height) 0 0;
   overflow: hidden;
   isolation: isolate;
@@ -524,5 +524,83 @@ svg.circuit-path .signal-trace {
   }
 }
 
+/* DNA is a fixed viewport overlay, independent of the spatial circuit camera.
+   CSS owns its position and size. JavaScript only sizes drawing buffers. */
+.dna-stage {
+  --dna-caption-space: clamp(80px, 12vh, 120px);
+  position: fixed;
+  z-index: 80;
+  top: var(--header-height);
+  right: 0;
+  bottom: var(--footer-clearance);
+  left: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
 
+.page-circuit.is-dna-stage .dna-stage {
+  visibility: visible;
+  opacity: 1;
+}
 
+.dna-stage__viewport {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: var(--dna-caption-space);
+  left: 0;
+  overflow: hidden;
+}
+
+.dna-stage__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.dna-stage__caption {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  /* bottom: 0; */
+  bottom: 20vh;
+  left: 0;
+  height: var(--dna-caption-space);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 12px 24px;
+  color: var(--circuit-text);
+  font-size: clamp(22px, 2.9vw, 40px);
+  line-height: 1.11;
+  letter-spacing: -.04em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.circuit-art,
+.circuit-nodes,
+.circuit-orb {
+  transition: opacity 720ms ease;
+}
+
+.circuit-stage.is-dna-stage .circuit-art { opacity: .58; }
+.circuit-stage.is-dna-stage .circuit-nodes { opacity: .12; }
+.circuit-stage.is-dna-stage .circuit-orb { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit-art,
+  .circuit-nodes,
+  .circuit-orb { transition: none; }
+}
