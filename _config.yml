@@ -1,5 +1,8 @@
-url: "https://thequantgroup.github.io"
-baseurl: "/quantgroup.github.io"
+url: "https://quantgroup.ch"
+baseurl: ""
+
+# url: "https://thequantgroup.github.io"
+# baseurl: "/quantgroup.github.io"
 
 permalink: pretty
 title: "Quantgroup"
